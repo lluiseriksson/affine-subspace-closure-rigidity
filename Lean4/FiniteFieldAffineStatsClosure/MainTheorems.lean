@@ -1,13 +1,13 @@
 /-!
-# Uniform All-Dimension Θ(q^{-2}) Breaking of the 1 - 1/q Coprime Barrier,
-# Exact Determination λ*_q(d, 1) = c_q(d, 0) Down to q ≥ 4,900, and
-# Quantitative L^1 Stability of Parallel s-Coset Unions in F_q^n
+# Elementary Affine-Line Closure Rigidity in F_q^n, Exact Determination
+# λ*_q(d, 1) = c_q(d, 0) Down to q ≥ 157, O(1)-Constant Universal Θ(q^{-2})
+# Breaking, and Conic Freiman-Kneser Structure
 
 Zero-dependency constructive Lean 4.31.0 formalization (0 Mathlib, 0 sorry, 0 Classical.choice)
 for AIRR.SCIENCE paper `ARR-2026-6XG0C8JXNX9C18EY` by Lluis Eriksson (2026).
 
-All 34 audited theorems use ONLY Lean 4 core axioms (`propext`, `Quot.sound`) or zero axioms
-(purely decidable theorems), audited via `#print axioms` in `AuditAxioms.lean`.
+All 28 audited theorems use ONLY Lean 4 core axioms (`propext`, `Quot.sound` for 18 theorems)
+or zero axioms (10 purely decidable/algebraic theorems), audited via `#print axioms` in `AuditAxioms.lean`.
 
 Section 0B defines a self-contained `OrderedCommRing R` typeclass (instantiated by `Int`, and
 satisfied by `ℝ` and `ℚ`) and proves bivariate polynomial reflection over ANY ordered commutative
@@ -769,7 +769,8 @@ theorem thm1b_q3_one_sixteenth :
     -- s3_lo = 4123/8000 => rp3 >= (7000 + 4123)/16000 = 11123/16000, rm3 <= (7000 - 4123)/16000 = 2877/16000
     -- closure: 2*(11123/16000) - 9/8 > 2877/16000 <=> 22246 - 18000 > 2877
     (2 * 11123 - 18000 > 2877) ∧
-    -- Delta_1 <= rm3 <= 2877/16000 < 27/100
+    -- Delta_1 <= rm3 <= 2877/16000 < 1803/10000 = (3/2)*(2*(5601/10000) - 1) (finite-n radius!) < 27/100
+    (2877 * 10000 < 1803 * 16000) ∧
     (2877 * 100 < 27 * 16000) ∧
     -- r >= d + 1: |A|/|C*| <= 1/(1 - (1/16)/(1 - 2877/16000)) = 13123 / 12123; divide by 3 < 5601/10000
     (13123 * 10000 < 3 * 12123 * 5601) ∧
@@ -1042,14 +1043,15 @@ theorem thm3_prior_certs_asymp_8q2 :
   decide
 
 /-- (26) All 6 prior uniform all-`d ≥ 2` certified bounds across `q ∈ {3, 4, 5, 7, 8, 9}`
-    strictly beat `1 - 1/q - 1/(70*q^2)`, and `q ∈ {3, 4, 5}` strictly beat `1 - 1/q - 1/(15*q^2)`. -/
+    (from `ErikssonCoprime2026` Thm. 5(a) and `ErikssonExact2026` Table 1) strictly beat
+    `1 - 1/q - 1/(36*q^2)`; `q ∈ {3, 4, 5}` strictly beat `1 - 1/q - 1/(21*q^2)`; and `q = 3` beats `1 - 1/q - 1/(15*q^2)`. -/
 theorem thm3_prior_certs_finite_d :
     (15 * 9 * (2 * 1250 - 3 * 809) > 3 * 1250) ∧
-    (15 * 16 * (3 * 10000 - 4 * 7449) > 4 * 10000) ∧
-    (15 * 25 * (4 * 100000 - 5 * 79723) > 5 * 100000) ∧
-    (70 * 49 * (6 * 100000 - 7 * 85647) > 7 * 100000) ∧
-    (70 * 64 * (7 * 100000 - 8 * 87467) > 8 * 100000) ∧
-    (70 * 81 * (8 * 100000 - 9 * 88871) > 9 * 100000) := by
+    (21 * 16 * (3 * 100000 - 4 * 74699) > 4 * 100000) ∧
+    (21 * 25 * (4 * 100000 - 5 * 79773) > 5 * 100000) ∧
+    (36 * 49 * (6 * 100000 - 7 * 85629) > 7 * 100000) ∧
+    (36 * 64 * (7 * 50000 - 8 * 43723) > 8 * 50000) ∧
+    (36 * 81 * (8 * 50000 - 9 * 44427) > 9 * 50000) := by
   decide
 
 -- ============================================================================

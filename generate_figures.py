@@ -56,10 +56,10 @@ ax.axvline(eta_max4, color="#1f4e79", lw=1.2, ls=":")
 ax.axvline(1.0 / 15.0, color="#b22222", lw=1.2, ls=":")
 ax.axvline(1.0 / 66.0, color="#666666", lw=1.1, ls="-.", label=r"Prior [9] $\eta_0 = 1/66$ (odd $q$)")
 
-ax.annotate(r"$\frac{\sqrt{2}-1}{4} \approx 0.1036$", xy=(eta_max4, 0.50), xytext=(0.068, 0.48),
+ax.annotate(r"$\frac{\sqrt{2}-1}{4} \approx 0.1036$", xy=(eta_max4, 0.44), xytext=(0.068, 0.37),
             fontsize=7.6, color="#1f4e79",
             arrowprops=dict(arrowstyle="->", color="#1f4e79", lw=0.8))
-ax.annotate(r"$\frac{1}{15}$", xy=(1/15, 0.36), xytext=(0.044, 0.34),
+ax.annotate(r"$\frac{1}{15}$", xy=(1/15, 0.27), xytext=(0.044, 0.25),
             fontsize=8.0, color="#b22222",
             arrowprops=dict(arrowstyle="->", color="#b22222", lw=0.8))
 
@@ -69,7 +69,7 @@ ax.set_xlabel(r"Line-defect parameter $\eta_0$")
 ax.set_ylabel(r"Coverage score $p(z)$")
 ax.set_title(r"(a) Spectral Gap & Closure (Thm. 1)")
 ax.grid(True, ls=":", alpha=0.45)
-ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.9)
+ax.legend(loc="center left", bbox_to_anchor=(0.015, 0.56), frameon=True, framealpha=0.92, fontsize=6.5)
 
 # ------------------------------------------------------------------
 # Panel (b): >2,000x Slashing of Exact q_0 (all d >= 2)
@@ -93,17 +93,18 @@ def case2_ratio(q, eta0, t_val, sharp_targ=True):
 
 r_new103 = case2_ratio(q_grid, 103/1000, 1.2, True)
 r_new10 = case2_ratio(q_grid, 1/10, 1.2, True)
-r_c44_odd = case2_ratio(q_grid, 1/66, 1.1, False)
-r_c44_all = case2_ratio(q_grid, 1/82, 1.1, False)
-# Prior [8] quadratic PZ ratio ~ (eta0=1/450)
+r_prior9_odd = case2_ratio(q_grid, 1/66, 1.1, False)
+r_prior9_all = case2_ratio(q_grid, 1/82, 1.1, False)
+# Prior [8] Paley-Zygmund threshold curve (eta0=1/450, beta=1/12000, cliff 9/(10 q sqrt(q)))
 s_g = np.sqrt(q_grid)
-baer_g = (q_grid - 1) / (q_grid * (q_grid + 1) * (s_g + 1))
-r_c43 = np.minimum((1/450) * baer_g, 0.25 * baer_g / np.sqrt(q_grid)) / (1/q_grid**2)
+beta8 = 1.0 / 12000.0
+r_prior8 = np.minimum((1.0 / 487.0), (beta8 ** 2 * q_grid) / (beta8 ** 2 * q_grid + 1.0 + beta8)) * (0.9 / (q_grid * s_g)) / (1.0 / (q_grid ** 2) + 1.0 / (q_grid ** 3))
 
 ax.loglog(q_grid, r_new103, color="#1a6b2e", lw=2.1, label=r"Thm. 2 ($\eta_0=\frac{103}{1000}$, $q_0=157$)")
 ax.loglog(q_grid, r_new10, color="#1f4e79", lw=1.7, ls="--", label=r"Thm. 2 ($\eta_0=\frac{1}{10}$, $q_0=163$)")
-ax.loglog(q_grid, r_c44_odd, color="#8b4513", lw=1.4, ls="-.", label=r"Prior [9] odd $q$ ($q_0=4{,}900$)")
-ax.loglog(q_grid, r_c44_all, color="#999999", lw=1.2, ls=":", label=r"Prior [9] all $q$ ($q_0=7{,}396$)")
+ax.loglog(q_grid, r_prior9_odd, color="#8b4513", lw=1.4, ls="-.", label=r"Prior [9] odd $q$ ($q_0=4{,}900$)")
+ax.loglog(q_grid, r_prior9_all, color="#999999", lw=1.2, ls=":", label=r"Prior [9] all $q$ ($q_0=7{,}396$)")
+ax.loglog(q_grid, r_prior8, color="#555555", lw=1.3, ls=(0, (3, 1, 1, 1)), label=r"Prior [8] ($q_0=320{,}000$)")
 ax.axhline(1.0, color="#b22222", lw=1.1, ls="--")
 
 # Mark crossover points
@@ -122,7 +123,7 @@ ax.set_xlabel(r"Prime power $q$ (all finite $d \geq 2$)")
 ax.set_ylabel(r"Case 2 drop / exactness gap")
 ax.set_title(r"(b) $>2{,}000\times$ Slashing of $q_0$ (Thm. 2)")
 ax.grid(True, which="major", ls=":", alpha=0.45)
-ax.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.8)
+ax.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.4)
 
 # ------------------------------------------------------------------
 # Panel (c): Universal O(1)-Constant Theta(q^{-2}) Breaking (Thm. 3)
@@ -134,18 +135,39 @@ ax.loglog(qs, 1.0 / (8.0 * qs ** 2), color="#1f4e79", lw=2.0, label=r"Thm. 3(a) 
 qs11 = np.logspace(np.log10(11), np.log10(200), 200)
 ax.loglog(qs11, 1.0 / (9.0 * qs11 ** 2), color="#d95f02", lw=1.9, ls="--",
           label=r"Thm. 3(b) $q \geq 11$, $d \geq 2$: $\frac{1}{9 q^2}$ ($44\times$)")
-ax.loglog(qs, 1.0 / (70.0 * qs ** 2), color="#7570b3", lw=1.4, ls="-.",
-          label=r"Thm. 3(c) all $q \geq 3, d \geq 2$: $\frac{1}{70 q^2}$")
+ax.loglog(qs, 1.0 / (36.0 * qs ** 2), color="#7570b3", lw=1.4, ls="-.",
+          label=r"Thm. 3(c) all $q \geq 3, d \geq 2$: $\frac{1}{36 q^2}$")
 ax.loglog(qs, 1.0 / (400.0 * qs ** 2), color="#888888", lw=1.1, ls=":",
           label=r"Prior [9] all-$d \geq 2$: $\frac{1}{400 q^2}$")
 
-# Plot exact markers for q = 3..9 prior all-d>=2 and q = 11, 13, 16..157 new analytic!
-prior_all_pts = [(3, 2/3 - 809/1250), (4, 3/4 - 7449/10000), (5, 4/5 - 79723/100000),
-                 (7, 6/7 - 85647/100000), (8, 7/8 - 87467/100000), (9, 8/9 - 88871/100000)]
+# Exact published all-d>=2 certificate margins for q = 3..9 ([7] Thm 5(a) & [8] Table 1)
+prior_all_pts = [(3, 2/3 - 809/1250), (4, 3/4 - 74699/100000), (5, 4/5 - 79773/100000),
+                 (7, 6/7 - 85629/100000), (8, 7/8 - 43723/50000), (9, 8/9 - 44427/50000)]
 ax.scatter([p[0] for p in prior_all_pts], [p[1] for p in prior_all_pts],
            marker="s", s=24, color="#7570b3", zorder=5, label=r"Small-$q$ certs ($q \leq 9$)")
-ax.scatter([11, 13, 16, 25, 49, 157],
-           [1/(5.96*121), 1/(5.79*169), 1/(8.66*256), 1/(4.43*625), 1/(2.31*2401), 1/(157**2)],
+
+# Exact analytic all-d>=2 margins computed directly from the Theorem 2-3 formulas
+def analytic_d2_margin(q_val, dmin_val, A_val, B_val, t_val, eta0_val=0.1):
+    denom_a = q_val * (q_val - 1) + (1 - 1 / (q_val ** 2)) * (q_val + t_val)
+    pbad_a = 1 - (1 - eta0_val) * ((q_val + t_val) ** 2) / denom_a
+    drop_a = pbad_a * dmin_val
+    drop_b = A_val * t_val - (A_val ** 2) * (t_val ** 2 + q_val + t_val) / (4 * B_val)
+    exc_d2 = (q_val - 1) / (q_val * (q_val ** 3 - 1))
+    return min(drop_a, drop_b) - exc_d2
+
+analytic_pts = [
+    (11, analytic_d2_margin(11, 18/407, 18/2035, 90/341, 1/3)),
+    (13, analytic_d2_margin(13, 84/3133, 84/15665, 132/481, 1/3)),
+]
+for q_v in [16, 25, 49]:
+    s_v = math.sqrt(q_v)
+    baer_v = (q_v - 1) / (q_v * (q_v + 1) * (s_v + 1))
+    analytic_pts.append((q_v, analytic_d2_margin(q_v, baer_v, baer_v / (s_v + 1),
+                                                 (q_v - 1) * (q_v - 2) / (q_v * (3 * q_v - 2)), s_v / 12.0)))
+# At q = 157, exact determination gives subspace margin (1 - 1/q) - c_q(2,0) = 1/q^2 - 1/q^3
+analytic_pts.append((157, 1.0 / (157 ** 2) - 1.0 / (157 ** 3)))
+
+ax.scatter([p[0] for p in analytic_pts], [p[1] for p in analytic_pts],
            marker="^", s=28, color="#d95f02", zorder=6, label="Thm. 2–3 analytic ($q \\geq 11$)")
 
 ax.set_xlim(2.7, 210)

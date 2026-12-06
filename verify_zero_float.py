@@ -48,7 +48,7 @@ def ceil_div(a: int, b: int) -> int:
 
 
 def nonline_drop_d2(q: int, k: int) -> Fraction:
-    """Exact monotone all-d >= 2 non-line hyperplane drop lower bound (Cycle 43 Theorem 1)."""
+    """Exact monotone all-d >= 2 non-line hyperplane drop lower bound (ErikssonExact2026 Theorem 1)."""
     ceil = Fraction(q - 1, q)
     if k == 0:
         return ceil
@@ -217,6 +217,7 @@ def check_3_theorem_3_universal_o1() -> None:
         d_min = min(drops)
         A_q = min(drops[q + u] / u for u in range(1, q + 1))
         B_q = drops[2 * q]
+        assert B_q == Fraction((q - 1) * (q - 2), q * (3 * q - 2))
         assert A_q * (6 * q + 1) < 4 * B_q  # F'(u) > 0 on (0, 3q]
         assert A_q * t < (1 - Fraction(1, q)) * B_q  # u > 3q Chebyshev fallback: F(t) <= A_q*t < (1-1/q)*B_q
         denom_a = q * (q - 1) + (1 - Fraction(1, q * q)) * (q + t)
@@ -251,23 +252,25 @@ def check_3_theorem_3_universal_o1() -> None:
 
 
 # ============================================================================
-# CHECK 4: Theorem 3(c) — Universal Finite-Dimension Bounds (1/(15 q^2) d>=3; 1/(70 q^2) d>=2)
+# CHECK 4: Theorem 3(c) — Universal Finite-Dimension Bounds (1/(21 q^2) d>=3; 1/(36 q^2) d>=2)
 # ============================================================================
 
 def check_4_theorem_3c_finite_d() -> None:
-    # Prior all-d>=2 certs q in {3, 4, 5, 7, 8, 9}
+    # Prior all-d>=2 certs q in {3, 4, 5, 7, 8, 9} (ErikssonCoprime2026 Thm 5(a) & ErikssonExact2026 Table 1)
     prior_all = [
         (3, Fraction(809, 1250)),
-        (4, Fraction(7449, 10000)),
-        (5, Fraction(79723, 100000)),
-        (7, Fraction(85647, 100000)),
-        (8, Fraction(87467, 100000)),
-        (9, Fraction(88871, 100000)),
+        (4, Fraction(74699, 100000)),
+        (5, Fraction(79773, 100000)),
+        (7, Fraction(85629, 100000)),
+        (8, Fraction(43723, 50000)),
+        (9, Fraction(44427, 50000)),
     ]
     for q, T in prior_all:
         margin = Fraction(q - 1, q) - T
-        assert margin > Fraction(1, 70 * q * q)
+        assert margin > Fraction(1, 36 * q * q)
         if q <= 5:
+            assert margin > Fraction(1, 21 * q * q)
+        if q == 3:
             assert margin > Fraction(1, 15 * q * q)
 
     # Analytic d >= 3 proof for q in {7, 8, 9} at eta0 = 1/10, t = 1/4:
@@ -278,6 +281,7 @@ def check_4_theorem_3c_finite_d() -> None:
         d_min = min(drops)
         A_q = min(drops[q + u] / u for u in range(1, q + 1))
         B_q = drops[2 * q]
+        assert B_q == Fraction((q - 1) * (q - 2), q * (3 * q - 2))
         assert A_q * (6 * q + 1) < 4 * B_q
         assert A_q * t < (1 - Fraction(1, q)) * B_q
         denom_a = q * (q - 1) + (1 - Fraction(1, q * q)) * (q + t)
@@ -293,7 +297,7 @@ def check_4_theorem_3c_finite_d() -> None:
         else:
             drop_b = B_q * t * t / (t * t + q + t)
         assert drop_b - exc_d3 > Fraction(1, 15 * q * q)
-    print("[PASS] Check 4: Theorem 3(c) verified (all-d>=3 1/(15 q^2) & all-d>=2 1/(70 q^2) for every q>=3)")
+    print("[PASS] Check 4: Theorem 3(c) verified (all-d>=3 1/(21 q^2) [1/(15 q^2) for q=3,q>=7] & all-d>=2 1/(36 q^2) for every q>=3)")
 
 
 # ============================================================================

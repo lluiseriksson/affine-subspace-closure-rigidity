@@ -80,8 +80,12 @@ def independent_check_1_direct_closure_recovery() -> None:
             assert pz * (1 - pz) <= 2 * eta, f"Spectral gap failed on {name} at {z}"
             p_map[z] = pz
         if eta < Fraction(1, 10):
-            # Superlevel set {z : p(z) >= 3/4} recovers Cstar EXACTLY!
-            rec = {z for z, pz in p_map.items() if pz >= Fraction(3, 4)}
+            # Exact rational lower bracket for r_+(eta) = (1 + sqrt(1 - 8*eta))/2
+            disc = 1 - 8 * eta
+            S = 10 ** 6
+            dlo = math.isqrt((disc.numerator * S * S) // disc.denominator)
+            rp_lo = (1 + Fraction(dlo, S)) / 2
+            rec = {z for z, pz in p_map.items() if pz >= rp_lo}
             assert rec == Cstar, f"Exact recovery failed on {name}"
 
     # 2. F_3^3 (27 pts): C* = F_3^3 minus 1 point (|A| = 26, exact eta0 = 26/676 = 1/26 < 1/16)
@@ -96,12 +100,17 @@ def independent_check_1_direct_closure_recovery() -> None:
                 bad3 += 1
     eta3 = Fraction(bad3, len(A3) * len(A3))
     assert eta3 == Fraction(1, 26) < Fraction(1, 16)
+    # Exact rational lower bracket for r~_+(eta3) = (1 - 2*eta3 + sqrt(1 - 12*eta3 + 4*eta3^2))/2
+    disc3 = 1 - 12 * eta3 + 4 * eta3 * eta3
+    S3 = 10 ** 6
+    dlo3 = math.isqrt((disc3.numerator * S3 * S3) // disc3.denominator)
+    rp3_lo = (1 - 2 * eta3 + Fraction(dlo3, S3)) / 2
     rec3 = set()
     for z in pts3:
         hits = sum(1 for x in A3 if tuple((2 * x[i] + 2 * z[i]) % 3 for i in range(3)) in A3)
         pz = Fraction(hits, len(A3))
         assert pz * (1 - 2 * eta3 - pz) <= 2 * eta3
-        if pz >= Fraction(7, 10):
+        if pz >= rp3_lo:
             rec3.add(z)
     assert rec3 == C3
     print(
@@ -250,7 +259,7 @@ def independent_check_3_punctured_line_cones() -> None:
 
 def independent_check_4_direct_finite_d() -> None:
     t2 = Fraction(6, 5)
-    for q in [157, 163, 167, 169, 173, 196, 256, 509]:
+    for q in [157, 163, 167, 169, 173, 197, 256, 509]:
         eta0 = Fraction(103, 1000) if q < 169 else Fraction(1, 10)
         slo_i = math.isqrt(q * 1000000)
         shi_i = slo_i if slo_i * slo_i == q * 1000000 else slo_i + 1
@@ -272,7 +281,7 @@ def independent_check_4_direct_finite_d() -> None:
             assert A_lo * t2 - A_hi * A_hi * (t2 * t2 + q + t2) / (4 * B) > exact_gap
     print(
         "[PASS] Independent Check 4: Direct exact finite-d product audit (d=2,3,4,5,10) confirmed Theorem 2 "
-        "across q in {157, 163, 167, 169, 173, 196, 256, 509}"
+        "across q in {157, 163, 167, 169, 173, 197, 256, 509}"
     )
 
 

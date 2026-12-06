@@ -1,0 +1,6 @@
+name = "FiniteFieldAffineStatsClosure"
+version = "0.1.0"
+defaultTargets = ["FiniteFieldAffineStatsClosure"]
+
+[[lean_lib]]
+name = "FiniteFieldAffineStatsClosure"
